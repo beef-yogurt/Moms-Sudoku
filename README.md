@@ -15,6 +15,9 @@ A cozy Sudoku game I made for my mom. It runs in any browser, on a phone or a co
   <img src="pictures/rose.png" width="32%" alt="The Rose Garden theme">
   <img src="pictures/sea.png" width="32%" alt="The Sea Glass theme">
   <img src="pictures/lavender.png" width="32%" alt="The Lavender Night theme">
+  <img src="pictures/sage.png" width="32%" alt="The Sage Garden theme">
+  <img src="pictures/cocoa.png" width="32%" alt="The Hot Cocoa theme">
+  <img src="pictures/midnight.png" width="32%" alt="The Midnight Dark theme">
 </p>
 
 <img src="pictures/computer.png" width="98%" alt="The computer layout, with the board on the left and the number pad on the right">
@@ -24,7 +27,7 @@ A cozy Sudoku game I made for my mom. It runs in any browser, on a phone or a co
 - **Six ways to play:** Easy, Medium, Hard, Expert, a quick Mini 6×6, and a new Daily Puzzle every day with a streak counter
 - **A Coach** that explains the next step in plain English and lights up where to look
 - **Pencil notes** that tidy themselves up as you go
-- **Six color themes:** Warm Newspaper, Midnight Dark, High Contrast, Rose Garden, Sea Glass and Lavender Night, plus Large Print
+- **Eight color themes:** Warm Newspaper, Midnight Dark, High Contrast, Rose Garden, Sea Glass, Lavender Night, Sage Garden and Hot Cocoa, plus Large Print
 - **Relaxed by default**, with an optional 3-strike limit
 - **Soft sounds, confetti and a note** after every win
 - **Saves by itself** and works without internet after the first visit
