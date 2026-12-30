@@ -1,6 +1,6 @@
 # Mom's Sudoku
 
-A cozy Sudoku game I made for my mom. It runs in any phone browser, with no ads and nothing to install from an app store.
+A cozy Sudoku game I made for my mom. It runs in any browser, on a phone or a computer, with no ads and nothing to install from an app store.
 
 ### [▶ Play it here](https://beef-yogurt.github.io/Moms-Sudoku/)
 
@@ -10,6 +10,8 @@ A cozy Sudoku game I made for my mom. It runs in any phone browser, with no ads 
   <img src="pictures/midnight.png" width="24%" alt="The Midnight Dark theme">
   <img src="pictures/victory.png" width="24%" alt="A victory note with confetti">
 </p>
+
+<img src="pictures/computer.png" width="98%" alt="The computer layout, with the board on the left and the number pad on the right">
 
 ## What's in it
 
@@ -23,7 +25,8 @@ A cozy Sudoku game I made for my mom. It runs in any phone browser, with no ads 
 
 Every puzzle has exactly one solution and can be solved by logic, with no guessing.
 
-## Put it on your phone
+## Play it full screen
 
 - **iPhone:** open the link in Safari, tap Share, then Add to Home Screen
 - **Android:** open the link in Chrome, tap the menu, then Add to Home screen
+- **Computer:** click the full screen button at the top right, or press F

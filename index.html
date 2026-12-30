@@ -193,6 +193,8 @@ header .r{ display:flex; justify-content:flex-end }
 .mode small em{ font-style:normal; color:var(--pen); font-weight:600 }
 .mode .new{ flex:none; min-height:2.75rem; padding:0 .9rem; border:1px solid var(--strong); border-radius:10px; font-weight:600; font-size:.93rem }
 .mode .new.sure{ background:var(--bad); border-color:var(--bad); color:var(--card) }
+.full{ width:100%; display:flex; align-items:center; gap:.8rem; text-align:left; min-height:3.1rem; padding:.5rem .8rem; margin:.7rem 0 .2rem; border-radius:10px; background:var(--peer); font-weight:600; line-height:1.3 } .full svg{ flex:none }
+.lead{ line-height:1.45; padding:.8rem 0 } .steps{ list-style:none; padding:0 } .steps li{ display:flex; align-items:center; gap:1rem; padding:.7rem 0; border-top:1px solid var(--line); line-height:1.4 } .steps svg.i{ width:2.4rem; height:2.4rem; flex:none } .steps img{ width:2.4rem; height:2.4rem; border-radius:9px; flex:none } .steps li:last-child{ border-bottom:1px solid var(--line) }
 .tally{ display:grid; grid-template-columns:repeat(3,1fr); text-align:center; padding-top:.8rem }
 .tally b{ display:block; font:600 1.5rem var(--serif); font-variant-numeric:lining-nums } .tally span{ font-size:.85rem; color:var(--soft) }
 .seg{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:.7rem 0; border-bottom:1px solid var(--line) }
@@ -205,6 +207,8 @@ header .r{ display:flex; justify-content:flex-end }
 [aria-checked=true] .sw{ background:var(--good); border-color:var(--good) }
 [aria-checked=true] .sw::after{ transform:translateX(1.2rem); background:var(--card) }
 .tips{ padding-top:.8rem; font-size:.97rem; line-height:1.45 } .tips h2{ font:600 1.15rem var(--serif); margin:.3rem 0 } .tips p+p{ margin-top:.45rem } .tips .btn{ width:100%; margin-top:.6rem }
+
+.desk{ display:none } @media (pointer:fine){ .desk{ display:block } }
 
 /* ---------- Victory note ---------- */
 #vEnd{ align-items:center }
@@ -227,6 +231,27 @@ header .r{ display:flex; justify-content:flex-end }
   .sheet{ width:min(100vw,560px) }
   #vEnd .row{ flex-direction:row }
 }
+/* ---------- Tablet held upright ---------- */
+@media (min-width:700px) and (min-height:900px) and (orientation:portrait){ :root{ --w:min(100vw,720px) } .sheet{ width:min(100vw,600px) } }
+
+/* ---------- Computer, or tablet on its side: board left, controls right ---------- */
+#btnFull{ display:none }
+@media (min-width:900px) and (min-height:561px){
+  :root{ --w:min(100vw - 48px, 1120px); --side:340px; --bs:min(var(--vh) - var(--hd) - 48px, var(--w) - var(--side) - 48px, 740px) }
+  .large{ --side:380px }
+  #app{ width:calc(var(--bs) + var(--side) + 48px); grid-template:var(--hd) 1fr / var(--bs) var(--side); column-gap:48px }
+  header{ grid-column:1/-1; margin:0; grid-template-columns:9.500rem 1fr 9.500rem } #btnFull{ display:flex }
+  .ib:hover,.tool:hover:not(:disabled){ background:var(--peer) } .tool[aria-pressed=true]:hover{ background:var(--accent) }
+  .key:hover{ border-color:var(--strong) } .cell:hover{ box-shadow:inset 0 0 0 2px var(--soft) }
+  #controls{ align-self:center; height:min(var(--bs),600px); padding:0; grid-template-rows:1fr 5fr; gap:14px }
+  .pad,.pad.mini{ grid-template-columns:repeat(3,1fr); gap:10px } .pad .erase,.pad.mini .erase{ grid-column:span 3 }
+  .key{ font-size:2.4rem } .key.erase span{ grid-auto-flow:column; align-items:center; gap:.5rem; font-size:1rem }
+  #card{ inset:0; padding:1.3rem 1.4rem 1.2rem } #card h2{ font-size:1.4rem; margin-bottom:.2rem } #card p{ font-size:1.12rem; line-height:1.5 }
+  #toast{ bottom:18px }
+  .veil{ align-items:center } .sheet{ width:min(100vw - 48px,540px); border-radius:14px; max-height:calc(var(--vh) - 48px); padding:1.3rem 1.5rem }
+  #vEnd .sheet{ width:460px }
+  .mode .go:hover b{ text-decoration:underline; text-underline-offset:4px }
+}
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{ transition-duration:.01ms !important } }
 </style>
 </head>
@@ -242,6 +267,9 @@ header .r{ display:flex; justify-content:flex-end }
   <symbol id="i-digit" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M9 8h6l-3.800 8.500"/></symbol>
   <symbol id="i-coach" viewBox="0 0 24 24"><path d="M9 17.500c0-2.500-3-3.800-3-7.500a6 6 0 0 1 12 0c0 3.700-3 5-3 7.500z"/><path d="M9.500 21h5"/></symbol>
   <symbol id="i-erase" viewBox="0 0 24 24"><path d="m9 19-5-5a1.800 1.800 0 0 1 0-2.500L12 4a1.800 1.800 0 0 1 2.500 0l5 5a1.800 1.800 0 0 1 0 2.500L12 19z"/><path d="m8 8 7.500 7.500M7 19.500h13"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M8 6.500 12 3l4 3.500M7 10H5v11h14V10h-2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 </svg>
 
@@ -250,6 +278,7 @@ header .r{ display:flex; justify-content:flex-end }
     <button class="ib" id="btnMenu"><svg class="i"><use href="#i-list"/></svg>Puzzles</button>
     <div class="mid"><b id="title">Sudoku</b><div><span id="clock">0:00</span><span id="pips" role="img" hidden></span></div></div>
     <div class="r">
+      <button class="ib" id="btnFull" aria-label="Full screen" title="Full screen (F)"><svg class="i"><use href="#i-full"/></svg></button>
       <button class="ib" id="btnTheme" aria-label="Change theme"><svg class="i"><use href="#i-theme"/></svg></button>
       <button class="ib" id="btnSet" aria-label="Settings"><svg class="i"><use href="#i-gear"/></svg></button>
     </div>
@@ -275,7 +304,19 @@ header .r{ display:flex; justify-content:flex-end }
 
 <div class="veil" id="vMenu" role="dialog" aria-modal="true" aria-labelledby="hello"><div class="sheet">
   <div class="top"><div><h1 id="hello"></h1><p id="today"></p></div><button class="ib" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <button class="full" id="menuFull"><svg class="i"><use href="#i-full"/></svg><span id="fullText"></span></button>
   <div id="modes"></div><div class="tally" id="tally"></div>
+</div></div>
+
+<div class="veil" id="vHome" role="dialog" aria-modal="true" aria-labelledby="homeT"><div class="sheet">
+  <div class="top"><h1 id="homeT">Play full screen</h1><button class="ib" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <p class="lead">Add the game to your Home Screen and it opens like an app, with no web address at the top.</p>
+  <ol class="steps">
+    <li><svg class="i"><use href="#i-share"/></svg><span>In Safari, tap the <b>Share</b> button. If you don't see it, tap the <b>three dots</b> first.</span></li>
+    <li><svg class="i"><use href="#i-plus"/></svg><span>Scroll down and tap <b>Add to Home Screen</b>, then tap <b>Add</b>.</span></li>
+    <li><img id="homeIcon" alt=""><span>From now on, open the game with this <b>new icon</b>.</span></li>
+  </ol>
+  <p class="lead">Best to do this before you start playing. Puzzles in progress here stay in Safari.</p>
 </div></div>
 
 <div class="veil" id="vSet" role="dialog" aria-modal="true" aria-labelledby="setT"><div class="sheet">
@@ -287,6 +328,7 @@ header .r{ display:flex; justify-content:flex-end }
     <p><b>Pencil notes:</b> press and hold a number to jot it as a small note, without turning Pencil on.</p>
     <p><b>Number first:</b> pick a number once, then tap every square where it goes. Hold a square to make it a note.</p>
     <p><b>Coach</b> explains the next step and shows you where to look before filling anything in.</p>
+    <p class="desk"><b>On a computer:</b> use the arrow keys to move and type the numbers. P is Pencil, Z is Undo, C is Coach and F is full screen.</p>
   </div>
 </div></div>
 
@@ -742,7 +784,7 @@ addEventListener('keydown', e => {
   if(e.key === 'Escape'){ if(sheet && sheet !== 'vEnd') closeSheet(); else if(coach){ closeCard(); render() } return }
   if(sheet || e.ctrlKey && e.key !== 'z' || e.metaKey && e.key !== 'z' || e.altKey) return;
   const d = +e.key; if(d >= 1 && d <= G.n && !coach) keyTap(d);
-  else if(e.key === 'Backspace' || e.key === 'Delete') eraseTap(); else if(e.key === 'z') undo(); else if(e.key === 'p' || e.key === 'n') $('tPencil').click();
+  else if(e.key === 'Backspace' || e.key === 'Delete') eraseTap(); else if(e.key === 'z') undo(); else if(e.key === 'f') fullScreen(); else if(e.key === 'c') askCoach(); else if(e.key === 'p' || e.key === 'n') $('tPencil').click();
 });
 
 
@@ -958,7 +1000,7 @@ const addLink = (rel, href, more = {}) => document.head.append(Object.assign(doc
 const isWeb = location.protocol === 'https:' || location.protocol === 'http:';
 function setUpApp(){
   document.title = APP_NAME; document.head.append(Object.assign(document.createElement('meta'), { name:'apple-mobile-web-app-title', content:APP_NAME }));
-  addLink('icon', 'data:image/svg+xml,'+encodeURIComponent(iconSVG()), { type:'image/svg+xml' }); addLink('apple-touch-icon', iconPNG(180));
+  addLink('icon', 'data:image/svg+xml,'+encodeURIComponent(iconSVG()), { type:'image/svg+xml' }); const icon180 = iconPNG(180); addLink('apple-touch-icon', icon180); $('homeIcon').src = icon180;
   if(!isWeb) return;
   const url = location.origin+location.pathname, png = (s, purpose) => ({ src:iconPNG(s), sizes:`${s}x${s}`, type:'image/png', purpose });
   const manifest = { id:url, name:APP_NAME, short_name:APP_NAME, start_url:url, scope:new URL('./', url).href, display:'standalone', orientation:'portrait', background_color:'#f3ead6', theme_color:'#f3ead6', icons:[png(192,'any'), png(512,'any'), png(512,'maskable')] };
@@ -968,18 +1010,31 @@ function setUpApp(){
   if('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
   if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 }
+/* Full screen. Computers, Android and iPad can do it from a button. iPhones only hide
+   the address bar for apps on the Home Screen, so there the button shows how. */
+const asApp = () => navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+const root = document.documentElement, canFull = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled), isFullNow = () => document.fullscreenElement || document.webkitFullscreenElement;
+async function fullScreen(){
+  if(!canFull){ openSheet('vHome'); return }
+  try{ if(isFullNow()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document); else { await (root.requestFullscreen || root.webkitRequestFullscreen).call(root); if(sheet === 'vMenu') closeSheet() } }catch{ toast("Full screen isn't available in this browser") }
+}
+function drawFull(){ $('menuFull').hidden = asApp() || !isWeb; $('btnFull').hidden = asApp() && !canFull; $('fullText').textContent = isFullNow() ? 'Leave full screen' : 'Play full screen'; $('btnFull').setAttribute('aria-label', isFullNow() ? 'Leave full screen' : 'Full screen') }
+for(const e of ['fullscreenchange','webkitfullscreenchange']) document.addEventListener(e, drawFull);
+$('btnFull').onclick = $('menuFull').onclick = fullScreen;
+
 let installEvent = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; drawInstall() });
 function drawInstall(){
-  const box = $('install'); box.textContent = ''; if(!isWeb || navigator.standalone || matchMedia('(display-mode: standalone)').matches) return;
+  const box = $('install'); box.textContent = ''; if(!isWeb || asApp()) return;
+  const desk = matchMedia('(pointer:fine)').matches; if(desk && !installEvent) return;
   const h = document.createElement('h2'), p = document.createElement('p'), apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  h.textContent = 'Put it on your Home Screen'; box.append(h);
-  if(installEvent){ const b = document.createElement('button'); b.className = 'btn pri'; b.textContent = 'Add to Home Screen'; b.onclick = async () => { const e = installEvent; installEvent = null; await e.prompt(); drawInstall() }; box.append(b); return }
+  h.textContent = desk ? 'Install it on this computer' : 'Put it on your Home Screen'; box.append(h);
+  if(installEvent){ const b = document.createElement('button'); b.className = 'btn pri'; b.textContent = desk ? 'Install' : 'Add to Home Screen'; b.onclick = async () => { const e = installEvent; installEvent = null; await e.prompt(); drawInstall() }; box.append(b); return }
   p.textContent = apple ? 'In Safari, tap the Share button, then "Add to Home Screen".' : 'Open the browser menu (three dots), then tap "Add to Home screen".'; box.append(p);
 }
 
 
 /* ---------- 12. Start ---------- */
-applyLook(); setUpApp();
+applyLook(); setUpApp(); drawFull();
 {
   const g = store.get('game:'+store.get('last', ''));
   if(g && g.v && LEVELS[g.level]) load(g);
