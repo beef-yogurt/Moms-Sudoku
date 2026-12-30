@@ -31,11 +31,11 @@
   --bad:#b3261e; --badbg:#f8d3c8; --glow:rgba(200,60,40,.42);
   --unit:#e2ebdb; --focus:#a8d08d; --hint:#c9dcef; --accent:#2a2622; --onaccent:#fbf5e6;
   --shade:rgba(42,34,22,.42); --good:#3f6b34;
-  --hd:3.5rem; --ct:clamp(max(172px, var(--vh)*.33), var(--vh) - var(--hd) - var(--sat) - var(--sab) - var(--w) - 10px, var(--vh)*.42); --vh:100vh;
+  --hd:3.5rem; --ct:clamp(max(172px, var(--vh)*.33), var(--vh) - var(--hd) - var(--sat) - var(--sab) - var(--w) - 10px, var(--vh)*.385); --vh:100vh;
   --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
   --w:min(100vw,540px);
   --bs:min(var(--w) - 16px, var(--vh) - var(--hd) - var(--ct) - var(--sat) - var(--sab) - 20px);
-  --num:.7; --note:.285;
+  --num:.64; --note:.275;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif","Source Serif 4",Cambria,serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --k:1; font-size:calc(16px*var(--k));   /* --k is set by fit(): bigger when a phone shows the page zoomed out */
@@ -50,6 +50,30 @@
   --unit:#1b2a26; --focus:#35614a; --hint:#2b3a5c; --accent:#d9dfe5; --onaccent:#0f141a;
   --shade:rgba(0,0,0,.66); --good:#8fcf9f;
 }
+[data-theme=rose]{
+  --bg:#f8e4e4; --card:#fff5f4; --board:#fffaf9; --ink:#46232f; --soft:#7d5460;
+  --line:#e0bfc2; --strong:#6d3246; --pen:#971f4a;
+  --peer:#fbeaea; --same:#f6c6cf; --sel:#f6abbc; --key:#fff5f4; --keyline:#e3bcc2;
+  --bad:#a81800; --badbg:#ffd9c4; --glow:rgba(214,72,20,.45);
+  --unit:#e6efdc; --focus:#a9cf93; --hint:#cfdcf3; --accent:#6d3246; --onaccent:#fff5f4;
+  --shade:rgba(70,35,47,.45); --good:#4c7040;
+}
+[data-theme=sea]{
+  --bg:#d8ebec; --card:#f3fbfa; --board:#fafefd; --ink:#12333f; --soft:#43656f;
+  --line:#abcbce; --strong:#1c4d5c; --pen:#005d75;
+  --peer:#e4f3f2; --same:#a9dedb; --sel:#ffc58f; --key:#f3fbfa; --keyline:#a9cccf;
+  --bad:#b3261e; --badbg:#fbd3ca; --glow:rgba(200,60,40,.42);
+  --unit:#e3efcb; --focus:#a4d27f; --hint:#d9d3f2; --accent:#1c4d5c; --onaccent:#f3fbfa;
+  --shade:rgba(18,51,63,.45); --good:#2f6f4c;
+}
+[data-theme=lavender]{
+  --bg:#1c1630; --card:#2a2244; --board:#231c3a; --ink:#ece6f8; --soft:#b0a5cc;
+  --line:#40365f; --strong:#9486bd; --pen:#ffb8d9;
+  --peer:#2c2447; --same:#51407f; --sel:#6a4eae; --key:#2e2549; --keyline:#4a3f6d;
+  --bad:#ffa294; --badbg:#5a2436; --glow:rgba(255,110,90,.45);
+  --unit:#24383a; --focus:#3d7260; --hint:#344a80; --accent:#ece6f8; --onaccent:#241c3c;
+  --shade:rgba(10,6,22,.66); --good:#93d3a6;
+}
 [data-theme=contrast]{
   --bg:#fff; --card:#fff; --board:#fff; --ink:#000; --soft:#222;
   --line:#555; --strong:#000; --pen:#0026c9;
@@ -58,7 +82,7 @@
   --unit:#d9f2d3; --focus:#6fe06f; --hint:#a8e4ff; --accent:#000; --onaccent:#fff;
   --shade:rgba(0,0,0,.6); --good:#005c00;
 }
-.large{ font-size:calc(19px*var(--k)); --num:.84; --note:.32 }
+.large{ font-size:calc(19px*var(--k)); --num:.78; --note:.31 }
 :root.tall{ --w:100vw }
 
 /* ---------- Frame: fits one screen, never scrolls ---------- */
@@ -139,8 +163,8 @@ header .r{ display:flex; justify-content:flex-end }
 /* ---------- Controls: bottom third ---------- */
 #controls{ position:relative; padding:4px 8px 8px; display:grid; grid-template-rows:4fr 9fr; gap:.5rem; min-height:0 }
 .tools{ display:grid; grid-template-columns:1fr 1fr 1.18fr 1fr; gap:6px; min-height:0 }
-.tool{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.15rem; min-height:0; font-size:clamp(.8rem,3.7vw,.95rem); font-weight:600; border-radius:.65rem; background:var(--key); border:1px solid var(--keyline); white-space:nowrap; transition:background-color .2s,color .2s,opacity .2s }
-.tool svg.i,.key.erase svg.i{ width:2rem; height:2rem; stroke-width:2 }
+.tool{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.15rem; min-height:0; font-size:clamp(.78rem,3.5vw,.88rem); font-weight:600; border-radius:.65rem; background:var(--key); border:1px solid var(--keyline); white-space:nowrap; transition:background-color .2s,color .2s,opacity .2s }
+.tool svg.i,.key.erase svg.i{ width:1.75rem; height:1.75rem; stroke-width:1.9 }
 .tool:active{ background:var(--same) }
 .tool[aria-pressed=true]{ background:var(--accent); color:var(--onaccent) }
 .tool:disabled{ opacity:.38 }
@@ -148,16 +172,16 @@ header .r{ display:flex; justify-content:flex-end }
 .pad.mini{ grid-template-columns:repeat(4,1fr) } .pad.mini .erase{ grid-column:span 2 }
 .key{
   position:relative; min-height:0; display:grid; place-items:center; background:var(--key); border:1px solid var(--keyline); border-radius:10px;
-  font:600 clamp(2.1rem,6.2vh,3.1rem)/1 var(--serif); font-variant-numeric:lining-nums;
+  font:600 clamp(1.95rem,5.3vh,2.6rem)/1 var(--serif); font-variant-numeric:lining-nums;
   transition:transform .09s,background-color .18s,opacity .4s,color .18s;
 }
-.large .key:not(.erase){ font-size:clamp(2.1rem,6.4vh,2.9rem); font-weight:700 }
+.large .key:not(.erase){ font-size:clamp(2rem,5.6vh,2.55rem); font-weight:700 }
 .key:active{ transform:scale(.95); background:var(--same) }
 .key.on{ background:var(--sel); border-color:var(--strong) }
 .pencil .key:not(.erase){ font-size:1.7rem; font-family:var(--sans); border-style:dashed; border-color:var(--soft) }
 .key.full{ opacity:.36 }
 .key.full::after{ content:"\2713"; position:absolute; top:3px; right:7px; font:700 .95rem var(--sans); color:var(--good) }
-.key.erase{ font:600 clamp(.8rem,3.7vw,.95rem) var(--sans) } .key.erase span{ display:grid; justify-items:center; gap:2px }
+.key.erase{ font:600 clamp(.78rem,3.5vw,.88rem) var(--sans) } .key.erase span{ display:grid; justify-items:center; gap:2px }
 
 /* ---------- Coach card (covers the controls, never the board) ---------- */
 #card{
@@ -953,10 +977,10 @@ function openMenu(){
   openSheet('vMenu');
 }
 
-const THEMES = { paper:['Warm Newspaper','#f3ead6','#2a2622'], midnight:['Midnight Dark','#0a0d11','#d9dfe5'], contrast:['High Contrast','#ffffff','#000000'] };
+const THEMES = { paper:['Warm Newspaper','#f3ead6','#2a2622'], midnight:['Midnight Dark','#0a0d11','#d9dfe5'], contrast:['High Contrast','#ffffff','#000000'], rose:['Rose Garden','#f8e4e4','#6d3246'], sea:['Sea Glass','#d8ebec','#12333f'], lavender:['Lavender Night','#2a2244','#ffb8d9'] };
 function applyLook(){
   const r = document.documentElement; r.dataset.theme = THEMES[S.theme] ? S.theme : S.theme = 'paper'; r.classList.toggle('large', S.large);
-  document.querySelector('meta[name=theme-color]').content = THEMES[S.theme][1]; r.style.colorScheme = S.theme === 'midnight' ? 'dark' : 'light';
+  document.querySelector('meta[name=theme-color]').content = THEMES[S.theme][1]; r.style.colorScheme = S.theme === 'midnight' || S.theme === 'lavender' ? 'dark' : 'light';
 }
 const SETTINGS = [
   ['large','Large Print','Bigger numbers and text'],
