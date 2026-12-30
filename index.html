@@ -31,14 +31,14 @@
   --bad:#b3261e; --badbg:#f8d3c8; --glow:rgba(200,60,40,.42);
   --unit:#e2ebdb; --focus:#a8d08d; --hint:#c9dcef; --accent:#2a2622; --onaccent:#fbf5e6;
   --shade:rgba(42,34,22,.42); --good:#3f6b34;
-  --hd:3.5rem; --ct:clamp(172px, calc(var(--vh)*.33), 310px); --vh:100vh;
+  --hd:3.5rem; --ct:clamp(max(172px, var(--vh)*.33), var(--vh) - var(--hd) - var(--sat) - var(--sab) - var(--w) - 10px, var(--vh)*.42); --vh:100vh;
   --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
   --w:min(100vw,540px);
   --bs:min(var(--w) - 16px, var(--vh) - var(--hd) - var(--ct) - var(--sat) - var(--sab) - 20px);
-  --num:.62; --note:.265;
+  --num:.7; --note:.285;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif","Source Serif 4",Cambria,serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  font-size:16px;
+  --k:1; font-size:calc(16px*var(--k));   /* --k is set by fit(): bigger when a phone shows the page zoomed out */
 }
 .set:disabled .sw{ opacity:.35 }
 @supports (height:100dvh){ :root{ --vh:100dvh } }
@@ -58,7 +58,8 @@
   --unit:#d9f2d3; --focus:#6fe06f; --hint:#a8e4ff; --accent:#000; --onaccent:#fff;
   --shade:rgba(0,0,0,.6); --good:#005c00;
 }
-.large{ font-size:19px; --num:.8; --note:.32 }
+.large{ font-size:calc(19px*var(--k)); --num:.84; --note:.32 }
+:root.tall{ --w:100vw }
 
 /* ---------- Frame: fits one screen, never scrolls ---------- */
 *{ box-sizing:border-box; margin:0; -webkit-tap-highlight-color:transparent }
@@ -70,7 +71,7 @@ body{
 }
 button{ font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; touch-action:manipulation }
 button:focus-visible,[tabindex]:focus-visible{ outline:3px solid var(--pen); outline-offset:2px }
-svg.i{ width:1.5rem; height:1.5rem; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; display:block }
+svg.i{ width:1.75rem; height:1.75rem; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; display:block }
 [hidden]{ display:none !important }
 #app{
   height:var(--vh); width:var(--w); margin:0 auto; padding:var(--sat) 0 var(--sab);
@@ -78,14 +79,14 @@ svg.i{ width:1.5rem; height:1.5rem; fill:none; stroke:currentColor; stroke-width
 }
 
 /* ---------- Header ---------- */
-header{ display:grid; grid-template-columns:6rem 1fr 6rem; align-items:center; margin:0 8px; border-bottom:3px double var(--strong) }
+header{ display:grid; grid-template-columns:6.300rem 1fr 6.300rem; align-items:center; margin:0 8px; border-bottom:3px double var(--strong) }
 header .r{ display:flex; justify-content:flex-end }
 .ib{ min-width:3rem; height:3rem; display:flex; align-items:center; justify-content:center; gap:.3rem; border-radius:10px }
 .ib:active{ background:var(--peer) }
-#btnMenu{ justify-content:flex-start; font-size:.94rem; padding-right:.4rem }
+#btnMenu{ justify-content:flex-start; font-size:1rem; font-weight:600; padding-right:.4rem }
 .mid{ text-align:center; line-height:1.15 }
-.mid b{ font:600 1.18rem var(--serif); display:block; white-space:nowrap }
-.mid div{ font-size:.88rem; color:var(--soft); font-variant-numeric:tabular-nums; display:flex; gap:.5rem; justify-content:center; align-items:center }
+.mid b{ font:600 1.3rem var(--serif); display:block; white-space:nowrap }
+.mid div{ font-size:1rem; color:var(--soft); font-variant-numeric:tabular-nums; display:flex; gap:.5rem; justify-content:center; align-items:center }
 #pips{ display:flex; gap:4px }
 #pips i{ width:.62rem; height:.62rem; border-radius:50%; border:1.5px solid var(--bad) }
 #pips i.x{ background:var(--bad) }
@@ -136,26 +137,27 @@ header .r{ display:flex; justify-content:flex-end }
 #toast.on{ opacity:1; transform:translate(-50%,0) }
 
 /* ---------- Controls: bottom third ---------- */
-#controls{ position:relative; padding:4px 8px 8px; display:grid; grid-template-rows:4fr 9fr; gap:8px; min-height:0 }
-.tools{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; min-height:0 }
-.tool{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font-size:.82rem; border-radius:10px; white-space:nowrap; transition:background-color .2s,color .2s,opacity .2s }
-.tool:active{ background:var(--peer) }
+#controls{ position:relative; padding:4px 8px 8px; display:grid; grid-template-rows:4fr 9fr; gap:.5rem; min-height:0 }
+.tools{ display:grid; grid-template-columns:1fr 1fr 1.18fr 1fr; gap:6px; min-height:0 }
+.tool{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.15rem; min-height:0; font-size:clamp(.8rem,3.7vw,.95rem); font-weight:600; border-radius:.65rem; background:var(--key); border:1px solid var(--keyline); white-space:nowrap; transition:background-color .2s,color .2s,opacity .2s }
+.tool svg.i,.key.erase svg.i{ width:2rem; height:2rem; stroke-width:2 }
+.tool:active{ background:var(--same) }
 .tool[aria-pressed=true]{ background:var(--accent); color:var(--onaccent) }
 .tool:disabled{ opacity:.38 }
-.pad{ display:grid; grid-template-columns:repeat(5,1fr); grid-auto-rows:1fr; gap:6px; min-height:0 }
+.pad{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); grid-auto-rows:1fr; gap:6px; min-height:0 }
 .pad.mini{ grid-template-columns:repeat(4,1fr) } .pad.mini .erase{ grid-column:span 2 }
 .key{
   position:relative; min-height:0; display:grid; place-items:center; background:var(--key); border:1px solid var(--keyline); border-radius:10px;
-  font:500 clamp(1.7rem,4.4vh,2.3rem)/1 var(--serif); font-variant-numeric:lining-nums;
+  font:600 clamp(2.1rem,6.2vh,3.1rem)/1 var(--serif); font-variant-numeric:lining-nums;
   transition:transform .09s,background-color .18s,opacity .4s,color .18s;
 }
-.large .key{ font-size:clamp(2rem,5.2vh,2.7rem); font-weight:600 }
+.large .key:not(.erase){ font-size:clamp(2.1rem,6.4vh,2.9rem); font-weight:700 }
 .key:active{ transform:scale(.95); background:var(--same) }
 .key.on{ background:var(--sel); border-color:var(--strong) }
-.pencil .key:not(.erase){ font-size:1.45rem; font-family:var(--sans); border-style:dashed; border-color:var(--soft) }
+.pencil .key:not(.erase){ font-size:1.7rem; font-family:var(--sans); border-style:dashed; border-color:var(--soft) }
 .key.full{ opacity:.36 }
 .key.full::after{ content:"\2713"; position:absolute; top:3px; right:7px; font:700 .95rem var(--sans); color:var(--good) }
-.key.erase{ font:500 .82rem var(--sans) } .key.erase span{ display:grid; justify-items:center; gap:2px }
+.key.erase{ font:600 clamp(.8rem,3.7vw,.95rem) var(--sans) } .key.erase span{ display:grid; justify-items:center; gap:2px }
 
 /* ---------- Coach card (covers the controls, never the board) ---------- */
 #card{
@@ -177,19 +179,21 @@ header .r{ display:flex; justify-content:flex-end }
 }
 
 /* ---------- Sheets ---------- */
-.veil{ position:fixed; inset:0; z-index:20; background:var(--shade); display:grid; align-items:end; justify-items:center; opacity:0; visibility:hidden; transition:opacity .25s,visibility .25s }
+.veil{ position:fixed; inset:0; z-index:20; background:var(--shade); display:grid; grid-template-rows:var(--vh); align-items:end; justify-items:center; opacity:0; visibility:hidden; transition:opacity .25s,visibility .25s }
 .veil.on{ opacity:1; visibility:visible }
 .sheet{
   width:var(--w); max-height:calc(var(--vh) - var(--sat) - 14px); overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y;
   background:var(--card); border-radius:18px 18px 0 0; padding:1rem 1.1rem calc(1rem + var(--sab)); transform:translateY(40px); transition:transform .3s cubic-bezier(.2,.8,.3,1);
 }
 .veil.on .sheet{ transform:none }
+.sheet::after{ content:""; display:block; position:sticky; bottom:calc(-1rem - var(--sab)); height:2.6rem; margin-top:-.6rem; pointer-events:none; background:linear-gradient(transparent,var(--card) 85%) }   /* soft fade: there's more below */
+#vEnd .sheet::after{ display:none }
 .top{ display:flex; align-items:flex-start; justify-content:space-between; gap:.5rem; padding-bottom:.55rem; border-bottom:3px double var(--strong); margin-bottom:.2rem }
 .top h1{ font:600 1.6rem/1.15 var(--serif) } .top p{ color:var(--soft); font-size:.95rem; margin-top:.15rem }
 .top .ib{ margin:-.3rem -.6rem 0 0 }
 .mode{ display:flex; align-items:center; border-bottom:1px solid var(--line) }
 .mode .go{ flex:1; text-align:left; padding:.62rem 0; min-height:3.5rem }
-.mode b{ font:600 1.2rem var(--serif); display:block } .mode small{ font-size:.9rem; color:var(--soft) }
+.mode b{ font:600 1.2rem var(--serif); display:block } .mode small{ font-size:.96rem; color:var(--soft) }
 .mode small em{ font-style:normal; color:var(--pen); font-weight:600 }
 .mode .new{ flex:none; min-height:2.75rem; padding:0 .9rem; border:1px solid var(--strong); border-radius:10px; font-weight:600; font-size:.93rem }
 .mode .new.sure{ background:var(--bad); border-color:var(--bad); color:var(--card) }
@@ -202,18 +206,18 @@ header .r{ display:flex; justify-content:flex-end }
 .seg button{ min-height:3.2rem; border-radius:10px; border:1px solid var(--line); font:600 .92rem var(--serif); line-height:1.15; padding:0 .3rem }
 .seg button[aria-checked=true]{ outline:3px solid var(--pen); outline-offset:1px }
 .set{ width:100%; display:flex; align-items:center; justify-content:space-between; gap:1rem; text-align:left; padding:.55rem 0; min-height:3.4rem; border-bottom:1px solid var(--line) }
-.set b{ display:block; font-weight:600; font-size:1.03rem } .set small{ color:var(--soft); font-size:.9rem; line-height:1.3; display:block }
+.set b{ display:block; font-weight:600; font-size:1.1rem } .set small{ color:var(--soft); font-size:.96rem; line-height:1.3; display:block }
 .sw{ flex:none; width:3.1rem; height:1.85rem; border-radius:1rem; border:2px solid var(--soft); position:relative; transition:background-color .2s,border-color .2s }
 .sw::after{ content:""; position:absolute; top:50%; left:.22rem; width:1.15rem; height:1.15rem; margin-top:-.575rem; border-radius:50%; background:var(--soft); transition:transform .2s,background-color .2s }
 [aria-checked=true] .sw{ background:var(--good); border-color:var(--good) }
 [aria-checked=true] .sw::after{ transform:translateX(1.2rem); background:var(--card) }
-.tips{ padding-top:.8rem; font-size:.97rem; line-height:1.45 } .tips h2{ font:600 1.15rem var(--serif); margin:.3rem 0 } .tips p+p{ margin-top:.45rem } .tips .btn{ width:100%; margin-top:.6rem }
+.tips{ padding-top:.8rem; font-size:1.02rem; line-height:1.45 } .tips h2{ font:600 1.15rem var(--serif); margin:.3rem 0 } .tips p+p{ margin-top:.45rem } .tips .btn{ width:100%; margin-top:.6rem }
 
 .desk{ display:none } @media (pointer:fine){ .desk{ display:block } }
 
 /* ---------- Victory note ---------- */
 #vEnd{ align-items:center }
-#vEnd .sheet{ width:min(var(--w) - 32px,430px); border-radius:6px; padding:1.5rem 1.4rem 1.2rem; border:1px solid var(--strong) }
+#vEnd .sheet{ width:min(var(--w) - 32px,27rem); border-radius:6px; padding:1.5rem 1.4rem 1.2rem; border:1px solid var(--strong) }
 #vEnd h1{ font:600 1.55rem var(--serif) }
 #endMsg{ font:italic 1.3rem/1.45 var(--serif); margin:.8rem 0 }
 #endSign{ font:600 1.12rem var(--serif); text-align:right; white-space:pre-line }
@@ -222,7 +226,7 @@ header .r{ display:flex; justify-content:flex-end }
 #confetti{ position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:30 }
 
 /* ---------- Short screens: give the board every pixel ---------- */
-@media (max-height:600px){ :root{ --hd:46px } .ib{ height:42px } .large .mid b{ font-size:1.05rem } .large .mid div,.large #btnMenu{ font-size:.82rem } #controls{ gap:5px; padding-bottom:5px } .tool{ gap:0 } }
+@media (max-height:600px) and (orientation:portrait){ :root{ --hd:46px } .ib{ height:42px } .large .mid b{ font-size:1.05rem } .large .mid div,.large #btnMenu{ font-size:.82rem } #controls{ gap:5px; padding-bottom:5px } .tool{ gap:0 } .tool svg.i,.key.erase svg.i{ width:1.5rem; height:1.5rem } .key:not(.erase),.large .key:not(.erase){ font-size:2.1rem } }
 
 /* ---------- Phone on its side ---------- */
 @media (orientation:landscape) and (max-height:560px){
@@ -232,8 +236,11 @@ header .r{ display:flex; justify-content:flex-end }
   .sheet{ width:min(100vw,560px) }
   #vEnd .row{ flex-direction:row }
 }
+/* ---------- Big screens: menus float in the middle, in either layout ---------- */
+@media (min-width:700px) and (min-height:561px){ :root:not(.tall) .veil{ align-items:center } :root:not(.tall) .sheet{ width:34rem; border-radius:14px; max-height:calc(var(--vh) - 48px) } :root:not(.tall) #vEnd .sheet{ width:27rem } }
+
 /* ---------- Tablet held upright ---------- */
-@media (min-width:700px) and (min-height:900px) and (orientation:portrait){ :root{ --w:min(100vw,720px) } .sheet{ width:min(100vw,600px) } }
+@media (min-width:700px) and (min-height:900px) and (orientation:portrait){ :root{ --w:min(100vw,720px) } }
 
 /* ---------- Computer layout: board left, controls right ----------
    The class "wide" is set by fit(): automatically on big screens, or by the
@@ -251,18 +258,17 @@ header .r{ display:flex; justify-content:flex-end }
 .wide .key{ font-size:2.4rem } .wide .key.erase span{ grid-auto-flow:column; align-items:center; gap:.5rem; font-size:1rem }
 .wide #card{ inset:0; padding:1.3rem 1.4rem 1.2rem } .wide #card h2{ font-size:1.4rem; margin-bottom:.2rem } .wide #card p{ font-size:1.12rem; line-height:1.5 }
 .wide #toast{ bottom:18px }
-.wide .veil{ align-items:center } .wide .sheet{ width:min(100vw - 24px,540px); border-radius:14px; max-height:calc(var(--vh) - 24px); padding:1.3rem 1.5rem }
-.wide #vEnd .sheet{ width:min(100vw - 24px,460px) }
-@media (max-width:699px){          /* computer layout chosen on an upright phone */
-  .wide header{ grid-template-columns:6rem 1fr 6rem } .wide #btnFull{ display:none }
-  .wide #controls{ height:min(var(--vh)*.62, 460px); grid-template-rows:2fr 5fr; gap:8px }
-  .wide .tools{ grid-template-columns:1fr 1fr; gap:2px } .wide .tool{ font-size:.72rem; white-space:normal; line-height:1.1 } .wide .tool svg.i{ width:1.3rem; height:1.3rem }
-  .wide.large .tool{ font-size:.62rem } .wide .key{ font-size:1.7rem }
-  .wide #card{ position:fixed; inset:auto 8px calc(8px + var(--sab)); height:min(var(--vh)*.36,240px); padding:.7rem .8rem } .wide #card h2{ font-size:1.05rem } .wide #card p{ font-size:.93rem; line-height:1.3 }
-  .wide #toast{ width:calc(100vw - 32px); left:calc(50vw - var(--edge)) }
-}
+.wide .veil{ align-items:center } .wide .sheet{ width:min(100vw - 24px,34rem); border-radius:14px; max-height:calc(var(--vh) - 24px); padding:1.3rem 1.5rem }
+.wide #vEnd .sheet{ width:min(100vw - 24px,28rem) }
+/* computer layout chosen on an upright phone */
+  .wide.slim header{ grid-template-columns:6rem 1fr 6rem } .wide.slim #btnFull{ display:none }
+  .wide.slim #controls{ height:min(var(--vh)*.62, 460px*var(--k)); grid-template-rows:2fr 5fr; gap:.5rem }
+  .wide.slim .tools{ grid-template-columns:1fr 1fr; gap:2px } .wide.slim .tool{ font-size:.72rem; white-space:normal; line-height:1.1 } .wide.slim .tool svg.i{ width:1.55rem; height:1.55rem }
+  .wide.slim.large .tool{ font-size:.62rem } .wide.slim .key{ font-size:2rem }
+  .wide.slim #card{ position:fixed; inset:auto 8px calc(8px + var(--sab)); height:min(var(--vh)*.36,240px*var(--k)); padding:.7rem .8rem } .wide.slim #card h2{ font-size:1.05rem } .wide.slim #card p{ font-size:.93rem; line-height:1.3 }
+  .wide.slim #toast{ width:calc(100vw - 32px); left:calc(50vw - var(--edge)) }
 @media (hover:hover){
-  .ib:hover,.tool:hover:not(:disabled){ background:var(--peer) } .tool[aria-pressed=true]:hover{ background:var(--accent) }
+  .ib:hover{ background:var(--peer) } .tool:hover:not(:disabled){ background:var(--same) } .tool[aria-pressed=true]:hover{ background:var(--accent) }
   .key:hover{ border-color:var(--strong) } .cell:hover{ box-shadow:inset 0 0 0 2px var(--soft) } .mode .go:hover b{ text-decoration:underline; text-underline-offset:4px }
 }
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{ transition-duration:.01ms !important } }
@@ -1005,20 +1011,26 @@ for(const e of ['contextmenu','gesturestart','dblclick']) document.addEventListe
    trust the smallest answer. */
 // Phone or computer layout. 'auto' goes by screen size until she picks one.
 // A phone on its side always uses its own side-by-side layout.
+const look = () => document.documentElement.classList;
 const sideways = () => innerWidth > innerHeight && innerHeight <= 560;
-const wideNow = () => !sideways() && (S.layout === 'computer' || (S.layout !== 'phone' && innerWidth >= 900 && innerHeight > 560));
+const wideNow = () => !sideways() && (S.layout === 'computer' || (S.layout !== 'phone' && innerWidth >= 900 && innerHeight > 560 && innerWidth > innerHeight*.9));
 function drawLayout(){
   for(const id of ['layMenu','laySet']){
     const box = $(id); box.hidden = sideways(); box.textContent = '';
     for(const [k,name,icon] of [['phone','Phone','i-phone'],['computer','Computer','i-desk']]){
       const b = document.createElement('button'); b.setAttribute('role','radio'); b.setAttribute('aria-checked', wideNow() === (k === 'computer')); b.innerHTML = `<svg class="i"><use href="#${icon}"/></svg>${name}`;
-      b.onclick = () => { S.layout = k; saveSettings(); fit(); if(k === 'computer' && innerWidth < 700) toast('Turn your phone sideways for a bigger board', 3500) }; box.append(b);
+      b.onclick = () => { S.layout = k; saveSettings(); fit(); if(k === 'computer' && look().contains('slim')) toast('Turn your phone sideways for a bigger board', 3500) }; box.append(b);
     }
   }
 }
 let laid = '';
 function fit(){
-  document.documentElement.classList.toggle('wide', wideNow());
+  // A phone set to "Desktop site" pretends to be two or three times wider than it is,
+  // which makes everything tiny. Spot that by its long, thin shape and scale back up.
+  const W = innerWidth, H = innerHeight, touch = navigator.maxTouchPoints > 0 || matchMedia('(pointer:coarse)').matches;
+  const wide = wideNow(), tall = W > 480 && H > W*1.55, page = document.documentElement;
+  page.classList.toggle('wide', wide); page.classList.toggle('tall', tall && touch); page.classList.toggle('slim', wide && (W < 700 || tall));
+  page.style.setProperty('--k', W <= 480 || sideways() ? 1 : tall ? (touch ? W/400 : Math.min(1.5, W/400)) : wide ? 1 : Math.max(1, Math.min(1.35, W/600, H/760)));
   const now = `${wideNow()} ${sideways()} ${S.layout}`; if(now !== laid){ laid = now; drawLayout() }
   const v = window.visualViewport, sizes = [innerHeight, document.documentElement.clientHeight]; if(v && v.scale < 1.01) sizes.push(v.height);
   let h = Math.min(...sizes.filter(x => x > 0));
